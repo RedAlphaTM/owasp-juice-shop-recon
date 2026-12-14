@@ -40,7 +40,7 @@ No successful exploitation or confirmed vulnerability discovery is claimed in th
 
 The accompanying PDF report contains the detailed documentation of the reconnaissance assessment, including methodology, observations, and supporting evidence.
 
-[View the Reconnaissance Assessment Report](report/reconnaissance-report.pdf)
+[View the Reconnaissance Assessment Report](Juice_Shop_Reconnaissance_Report_Final.pdf)
 
 ## Objective
 
