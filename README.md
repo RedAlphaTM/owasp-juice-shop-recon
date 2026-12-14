@@ -286,45 +286,63 @@ These limitations define the boundaries of the conclusions that can reasonably b
 
 ## Reproduction
 
-The following steps can be used to launch a local OWASP Juice Shop instance and reproduce the reconnaissance workflow.
+The following steps can be used to deploy a local OWASP Juice Shop instance and reproduce the reconnaissance workflow.
 
-### 1. Start OWASP Juice Shop
+### 1. Remove an Existing Container
+
+If a previous Juice Shop container already exists, remove it before creating a new one:
 
 ```bash
-docker run -d --name juice-shop -p 42000:3000 bkimminich/juice-shop
+docker rm -f juice-shop
 ```
 
-### 2. Confirm the application is accessible
+This prevents container name conflicts. The command also removes a stopped container with the same name.
+
+### 2. Start OWASP Juice Shop
+
+```bash
+docker run -d --name juice-shop -p 127.0.0.1:42000:3000 bkimminich/juice-shop
+```
+
+The port mapping binds the application to `127.0.0.1` on host port `42000`, forwarding traffic to port `3000` inside the container.
+
+### 3. Verify Application Availability
+
+```bash
+docker ps
+```
+
+Confirm that the container is running, then send an HTTP request:
 
 ```bash
 curl -I http://127.0.0.1:42000
 ```
 
-### 3. Perform network and service discovery
+### 4. Perform Network and Service Discovery
 
 ```bash
 nmap -sV -p 42000 127.0.0.1
 ```
 
-### 4. Identify web technologies
+### 5. Identify Web Technologies
 
 ```bash
 whatweb http://127.0.0.1:42000
 ```
 
-### 5. Inspect HTTP response headers
+### 6. Inspect HTTP Response Headers
 
 ```bash
 curl -I http://127.0.0.1:42000
 ```
 
-### 6. Enumerate HTTP methods
+### 7. Enumerate HTTP Methods
 
 ```bash
 curl -i -X OPTIONS http://127.0.0.1:42000
 ```
 
-### 7. Discover application paths
+### 8. Discover Application Paths
 
 ```bash
 ffuf -u http://127.0.0.1:42000/FUZZ \
@@ -332,7 +350,7 @@ ffuf -u http://127.0.0.1:42000/FUZZ \
 -fs 75055 -ac
 ```
 
-### 8. Crawl the application
+### 9. Crawl the Application
 
 Configure OWASP ZAP to target:
 
@@ -341,6 +359,8 @@ http://127.0.0.1:42000
 ```
 
 Use the Modern Spider to discover application paths and resources.
+
+**Note:** On Linux systems, Docker commands may require `sudo` if the current user does not have permission to access the Docker daemon. If host port `42000` is already occupied by another process or container, resolve that conflict before starting Juice Shop.
 
 ## Repository Structure
 
